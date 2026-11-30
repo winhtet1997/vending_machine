@@ -2,11 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * Creates the database, the tables, and the demo drinks.
- * Run from the project folder: php database/install.php
- */
-
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit("Not found.\n");

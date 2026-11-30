@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-/** Loads a page from views/ and wraps it in the shared layout. */
 final class View
 {
     public static function render(string $template, array $data = []): void

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-/** What the browser sent on this request. */
 final class Request
 {
     public function __construct(

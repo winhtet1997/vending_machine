@@ -1,15 +1,25 @@
--- Vending machine database
+-- PHP connects with PDO. The host, database name, user, and password are in config/config.php.
 --
--- Three tables:
---   users        people who can log in
---   products     drinks the machine sells
---   transactions one row each time somebody buys something
+-- users
+--   id, name, email (unique), password_hash, role, created_at
+--   One row per person who can log in. role is admin or user.
+--   The password is stored as a hash, not the real password.
 --
--- A transaction belongs to one user and one product.
--- The foreign keys below are that link. The database refuses a sale
--- that points at a missing user or a missing product.
--- Sales are kept even if you later want to stop selling a drink,
--- so the app blocks deleting a product that already has sales.
+-- products
+--   id, name (unique), price, quantity_available, created_at, updated_at
+--   One row per drink. price is DECIMAL(10, 3) so Pepsi can be 6.885, and it must be greater than 0.
+--
+-- transactions
+--   id, user_id, product_id, quantity, unit_price, total, created_at
+--   One row each time someone buys.
+--
+-- Relationships
+--   One user can have many transactions. One product can have many transactions.
+--   Each transaction belongs to one user and one product.
+--   user_id references users.id. product_id references products.id.
+--   MySQL rejects a sale that points at a user or a product that does not exist.
+--   unit_price and total are copied onto the sale, so changing a product price later does not change old sales.
+--   A product that already has a sale cannot be deleted, because those rows still point at it.
 
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,

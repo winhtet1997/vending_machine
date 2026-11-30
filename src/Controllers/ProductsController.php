@@ -13,10 +13,6 @@ use App\Request;
 use App\Route;
 use App\View;
 
-/**
- * Pages for the product list, the admin forms, and buying a drink.
- * The constructor receives the database objects it needs. It does not create them.
- */
 final class ProductsController
 {
     private const PER_PAGE = 10;
@@ -135,10 +131,6 @@ final class ProductsController
         $this->renderPurchase($product, [], '1');
     }
 
-    /**
-     * Purchase action. The address is /products/1/buy.
-     * Stock goes down and a transaction row is written, or neither happens.
-     */
     #[Route('POST', '/products/{id}/buy')]
     public function buy(Request $request): void
     {
@@ -161,14 +153,7 @@ final class ProductsController
         redirect(url('/purchases'));
     }
 
-    /**
-     * Check the product form.
-     * Every field is required. Price must be greater than 0.
-     * Quantity must be a whole number, 0 or more.
-     *
-     * @param array<string, mixed> $input
-     * @return array<string, string>
-     */
+    /** @param array<string, mixed> $input @return array<string, string> */
     public function validateProduct(array $input, bool $nameTaken = false): array
     {
         $errors = [];
@@ -193,7 +178,6 @@ final class ProductsController
             $errors['quantity_available'] = 'Quantity is required.';
         } else {
             $quantity = trim((string) $input['quantity_available']);
-            // 0 is allowed. 023 is not, because that is not the number 23 written plainly.
             if (!preg_match('/^(0|[1-9]\d*)$/', $quantity)) {
                 $errors['quantity_available'] = 'Quantity must be a whole number, 0 or more.';
             } elseif ((int) $quantity > 100000) {
@@ -220,12 +204,6 @@ final class ProductsController
         ];
     }
 
-    /**
-     * Sell one product to one user.
-     * Lowers the stock and writes the sale. If there is not enough stock, nothing is saved.
-     *
-     * @return array{ok: bool, error?: string, status?: int, transaction_id?: int, total?: string, product?: string, quantity?: int}
-     */
     public function purchaseProduct(int $userId, int $productId, mixed $quantity): array
     {
         if (is_int($quantity)) {

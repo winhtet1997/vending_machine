@@ -2,11 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * Small helpers used by pages and by the controllers.
- * A helper is just a function with one job.
- */
-
 function config(?string $key = null): mixed
 {
     static $config = null;
@@ -30,7 +25,6 @@ function config(?string $key = null): mixed
     return $value;
 }
 
-/** Make text safe to print inside HTML. */
 function e(mixed $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
@@ -59,10 +53,6 @@ function pull_flash(): ?array
     return $flash;
 }
 
-/**
- * The site may live at the domain root, or inside a folder.
- * This returns that folder, or an empty string when there isn't one.
- */
 function base_path(): string
 {
     $script = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
@@ -97,7 +87,6 @@ function url_with(string $path, array $query): string
     return url($path) . ($qs === '' ? '' : '?' . $qs);
 }
 
-/** Show a stored price as $3.99, $6.885, or $0.50. */
 function money(string|int|float $amount): string
 {
     $plain = money_input($amount);
@@ -118,7 +107,6 @@ function money(string|int|float $amount): string
     return ($negative ? '-$' : '$') . $whole . '.' . $fraction;
 }
 
-/** Price for an input box: 3.990 becomes 3.99. Leaves typed text alone if it is not a number. */
 function money_input(string|int|float $amount): string
 {
     $value = trim((string) $amount);
@@ -135,10 +123,6 @@ function money_input(string|int|float $amount): string
     return $negative ? '-' . $pretty : $pretty;
 }
 
-/**
- * Multiply a price by a quantity without using floating-point math.
- * 6.885 is stored as 6885 thousandths of a dollar, so the total stays exact.
- */
 function money_multiply(string $price, int $quantity): string
 {
     $price = trim($price);

@@ -122,7 +122,6 @@ final class AuthController
             return;
         }
 
-        // A public signup is always a normal user. Admin is created from the database seed.
         $id = $this->users->create($name, $email, $password, 'user');
         Auth::login([
             'id' => $id,

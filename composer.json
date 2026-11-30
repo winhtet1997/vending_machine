@@ -10,10 +10,5 @@
     "scripts": {
         "test": "phpunit",
         "serve": "php -S localhost:8080 -t public public/router.php"
-    },
-    "repositories": [{
-        "name": "packagist",
-        "type": "composer",
-        "url": "https://mirrors.cloud.tencent.com/composer/"
-    }]
+    }
 }

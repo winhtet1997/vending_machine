@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-/** Finds the controller method whose #[Route] matches this request. */
 final class Router
 {
     /** @param array<int, class-string> $controllers */
@@ -96,7 +95,6 @@ final class Router
         return $params;
     }
 
-    /** A fixed word in the URL beats a {placeholder}, so /products/create is not read as an id. */
     private function score(string $pattern): int
     {
         $score = 0;

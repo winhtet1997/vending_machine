@@ -1,6 +1,5 @@
--- Demo accounts. The password for both is: password
--- The long string is a hash, not the password itself.
--- Change these before you put the site on a public server.
+-- Demo accounts. Password for both is: password
+-- The long string is the hash, not the password.
 
 INSERT INTO users (name, email, password_hash, role)
 SELECT 'Admin', 'admin@vending.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin' FROM DUAL

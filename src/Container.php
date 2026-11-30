@@ -13,11 +13,6 @@ use App\Repositories\ProductRepository;
 use App\Repositories\TransactionRepository;
 use App\Repositories\UserRepository;
 
-/**
- * Builds each object once and passes in the other objects it needs.
- * That is dependency injection: a class receives what it uses,
- * instead of reaching out and creating it. Tests can pass in fakes.
- */
 final class Container
 {
     /** @var array<string, object> */

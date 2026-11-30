@@ -1,10 +1,8 @@
 Options -Indexes
 RewriteEngine On
 
-# These folders hold code, passwords, and the database files. Never serve them.
 RewriteRule ^(src|config|database|tests|vendor|views)(/|$) - [F,L]
 RewriteRule ^(composer\.(json|lock)|phpunit\.xml|README\.md|\.gitignore)$ - [F,L]
 
-# Send the public site through the public folder.
 RewriteRule ^public/ - [L]
 RewriteRule ^(.*)$ public/$1 [L]

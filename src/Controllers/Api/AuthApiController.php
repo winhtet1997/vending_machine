@@ -28,8 +28,6 @@ final class AuthApiController extends ApiController
         }
 
         $ttl = (int) config('jwt_ttl');
-        // The role comes from the database at login, then the token is signed.
-        // The caller cannot change "user" into "admin" without the secret.
         $token = Jwt::encode([
             'sub' => (int) $user['id'],
             'role' => (string) $user['role'],

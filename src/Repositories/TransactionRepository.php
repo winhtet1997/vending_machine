@@ -6,10 +6,6 @@ namespace App\Repositories;
 
 use PDO;
 
-/**
- * A sale is written once and then only read.
- * Old sales are not edited, because that would change the money record.
- */
 class TransactionRepository
 {
     public function __construct(private PDO $db)

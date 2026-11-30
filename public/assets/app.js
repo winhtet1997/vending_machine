@@ -1,6 +1,3 @@
-// Checks the form in the browser, then the server checks it again.
-// The browser check can be skipped, so it is only a convenience.
-
 function showError(form, name, message) {
     var slot = form.querySelector('[data-error-for="' + name + '"]');
     var field = form.querySelector('[name="' + name + '"]');

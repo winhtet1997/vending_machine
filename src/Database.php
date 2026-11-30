@@ -6,12 +6,6 @@ namespace App;
 
 use PDO;
 
-/**
- * Opens the MySQL connection.
- *
- * Queries use prepared statements (the :name style) so a name or a price
- * is never glued into the SQL text. That is what stops SQL injection.
- */
 class Database
 {
     public function __construct(private PDO $pdo)
@@ -42,10 +36,6 @@ class Database
         return $this->pdo;
     }
 
-    /**
-     * Run several queries together.
-     * If one of them fails, MySQL undoes the whole group.
-     */
     public function transaction(callable $work): mixed
     {
         $this->pdo->beginTransaction();

@@ -24,13 +24,7 @@ class ProductRepository
         return $row === false ? null : $row;
     }
 
-    /**
-     * Only these columns may be used for sorting.
-     * The column name cannot be a bound parameter, so it has to be checked
-     * against a list before it is placed in the SQL.
-     *
-     * @return array{0: string, 1: string}
-     */
+    /** @return array{0: string, 1: string} */
     public static function sort(string $column, string $direction): array
     {
         $allowed = ['name', 'price', 'quantity_available'];
@@ -153,14 +147,8 @@ class ProductRepository
         return $statement->fetchColumn() !== false;
     }
 
-    /**
-     * Subtract stock only when enough items are left.
-     * The check and the update are one statement, so two buyers
-     * cannot both take the last item.
-     */
     public function decreaseStock(int $id, int $quantity): bool
     {
-        // MySQL wants each :name used once. :sold and :needed are the same number.
         $statement = $this->db->prepare(
             'UPDATE products
              SET quantity_available = quantity_available - :sold

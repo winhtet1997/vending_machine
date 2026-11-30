@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-/** Who is logged in, using the PHP session cookie. */
 final class Auth
 {
     public static function user(): ?array
@@ -59,7 +58,6 @@ final class Auth
         }
     }
 
-    /** The role check lives on the server. Hiding a button is not enough. */
     public static function requireRole(string $role): void
     {
         self::requireLogin();

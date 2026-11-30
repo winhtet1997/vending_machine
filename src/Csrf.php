@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-/**
- * A hidden form value that must match this session.
- * It stops another website from submitting our forms while you are logged in.
- */
 final class Csrf
 {
     public static function token(): string

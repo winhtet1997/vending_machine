@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-/**
- * A signed token for the API.
- *
- * The website uses a session cookie. Other apps cannot use that cookie,
- * so they send this token instead. We always sign it with HMAC SHA-256.
- * We ignore any "alg" value inside the token, because a caller could change it.
- */
 final class Jwt
 {
     public static function encode(array $payload, string $secret): string
