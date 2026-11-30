@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Some hosts drop this header. Put it back so API tokens still arrive.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

@@ -1,0 +1,255 @@
+:root {
+    color: #1c1917;
+    background: #f4f1ea;
+    font-family: "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+}
+
+a { color: #0f766e; }
+
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: #fff;
+    padding: 0.5rem;
+    z-index: 2;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background: #1c1917;
+    color: #fafaf9;
+}
+
+.brand {
+    color: #fafaf9;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.top nav {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.top a {
+    color: #fafaf9;
+    transition: color 0.15s ease;
+}
+
+.top a:hover { color: #5eead4; }
+
+.top button,
+button,
+.button {
+    font: inherit;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    background: #0f766e;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+button:hover,
+.button:hover,
+button:focus-visible,
+.button:focus-visible {
+    background: #0f9d8e;
+    transform: translateY(-2px);
+}
+
+button:active,
+.button:active,
+button.is-pressed,
+.button.is-pressed {
+    background: #115e59;
+    transform: translateY(1px);
+}
+
+.top button {
+    background: transparent;
+    color: #fafaf9;
+    padding: 0;
+}
+
+.top button:hover,
+.top button:focus-visible,
+.top button:active,
+.top button.is-pressed {
+    background: transparent;
+    color: #5eead4;
+    transform: none;
+}
+
+button.danger { background: #b91c1c; }
+
+button.danger:hover,
+button.danger:focus-visible { background: #dc2626; }
+
+button.danger:active,
+button.danger.is-pressed { background: #991b1b; }
+
+.button.secondary,
+a.secondary {
+    background: #44403c;
+}
+
+.button.secondary:hover,
+a.secondary:hover,
+.button.secondary:focus-visible,
+a.secondary:focus-visible {
+    background: #57534e;
+}
+
+.button.secondary:active,
+a.secondary:active,
+.button.secondary.is-pressed,
+a.secondary.is-pressed {
+    background: #292524;
+}
+
+main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+h1 { margin-top: 0; }
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.page-head h1 { margin-bottom: 0; }
+
+.who { color: #d6d3d1; font-size: 0.9rem; }
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #d1fae5;
+    animation: flash-in 0.35s ease;
+}
+
+@keyframes flash-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flash-error { background: #fee2e2; }
+
+.form-error {
+    color: #991b1b;
+    margin: 0;
+}
+
+.field-error {
+    min-height: 1.2rem;
+    margin: 0.2rem 0 0.8rem;
+    color: #991b1b;
+    font-size: 0.92rem;
+}
+
+form.card,
+.card {
+    background: #fff;
+    border: 1px solid #e7e5e4;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+input[aria-invalid="true"],
+input.invalid {
+    border-color: #b91c1c;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.7rem;
+    border-bottom: 1px solid #e7e5e4;
+    vertical-align: middle;
+}
+
+th a { text-decoration: none; }
+
+.actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.actions form { margin: 0; }
+
+.pager {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.muted { color: #57534e; }
+
+.total { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+    .flash,
+    button,
+    .button,
+    .top a {
+        animation: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "dakdak/vending-machine",
+    "description": "A small vending machine for the PHP assignment.",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "serve": "php -S localhost:8080 -t public public/router.php"
+    },
+    "repositories": [{
+        "name": "packagist",
+        "type": "composer",
+        "url": "https://mirrors.cloud.tencent.com/composer/"
+    }]
+}
